@@ -1,0 +1,23 @@
+const { chromium } = require('playwright');
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  await page.goto('https://www.saucedemo.com/');
+  await page.fill('#user-name', 'standard_user');
+  await page.fill('#password', 'secret_sauce');
+  await page.click('#login-button');
+  await page.waitForURL('**/inventory.html');
+  await page.click('.shopping_cart_link');
+  console.log('Cart URL:', page.url());
+  console.log('Cart items count:', await page.locator('.cart_item').count());
+  console.log('Checkout visible:', await page.isVisible('#checkout'));
+  console.log('Checkout enabled:', await page.isEnabled('#checkout'));
+  await page.click('#checkout');
+  await page.waitForLoadState('networkidle');
+  console.log('After click URL:', page.url());
+  console.log('First-name visible:', await page.isVisible('#first-name'));
+  console.log('Error visible:', await page.isVisible('.error-message-container'));
+  console.log('Error text:', await page.locator('.error-message-container').textContent());
+  console.log('Cart items on checkout step one:', await page.locator('.cart_item').count());
+  await browser.close();
+})();

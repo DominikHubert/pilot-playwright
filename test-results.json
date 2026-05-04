@@ -1,0 +1,137 @@
+{
+  "config": {
+    "configFile": "c:\\Users\\Dominik\\Documents\\Testautomation\\playwright.config.ts",
+    "rootDir": "c:/Users/Dominik/Documents/Testautomation/tests",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "c:/Users/Dominik/Documents/Testautomation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "c:/Users/Dominik/Documents/Testautomation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.59.1",
+    "workers": 6,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "e2e\\sonnensegel-purchase.spec.ts",
+      "file": "e2e/sonnensegel-purchase.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Sonnensegel Purchase Flow",
+          "file": "e2e/sonnensegel-purchase.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "completes full purchase flow from category to checkout",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30099,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "c:\\Users\\Dominik\\Documents\\Testautomation\\tests\\e2e\\sonnensegel-purchase.spec.ts",
+                            "column": 64,
+                            "line": 22
+                          },
+                          "message": "Error: locator.hover: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.nav a').filter({ hasText: /außen/i })\u001b[22m\n\n\n  20 |\n  21 |     // Schritt 2: Hauptnavigation öffnen und zur Kategorie Außenliegend → Sonnensegel navigieren\n> 22 |     await page.locator('.nav a').filter({ hasText: /außen/i }).hover();\n     |                                                                ^\n  23 |     await page.getByRole('link', { name: /sonnensegel/i }).click();\n  24 |     await expect(page.locator('.breadcrumb, nav[aria-label*=\"breadcrumb\"]')).toContainText(/startseite.*außenliegend.*sonnensegel/i);\n  25 |\n    at c:\\Users\\Dominik\\Documents\\Testautomation\\tests\\e2e\\sonnensegel-purchase.spec.ts:22:64"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-05-04T17:57:10.017Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "c:\\Users\\Dominik\\Documents\\Testautomation\\test-results\\e2e-sonnensegel-purchase-S-a3dd2-w-from-category-to-checkout-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4f471171eb575ad20a6d-c942384470a84e433380",
+              "file": "e2e/sonnensegel-purchase.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-05-04T17:57:09.062Z",
+    "duration": 31246.726000000002,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
